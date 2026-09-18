@@ -205,6 +205,17 @@ services:
         strip_path: true
         paths:
           - /analytics/v1/
+    # Nadie de afuera necesita Logflare: Studio y Vector le hablan por la red interna.
+    # Sin esto, cualquiera con un token de Logflare lee los logs de toda la instancia.
+    plugins:
+      - name: key-auth
+        config:
+          hide_credentials: false
+      - name: acl
+        config:
+          hide_groups_header: true
+          allow:
+            - admin
 
   ## Secure Database routes
   - name: meta

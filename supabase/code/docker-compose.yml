@@ -363,6 +363,11 @@ services:
   db:
     image: supabase/postgres:15.14.1.108
     restart: unless-stopped
+    # Solo loopback del host: lo usa el tunel SSH de Bonagua (n8n) para la memoria del
+    # agente, sin depender de la IP del contenedor (cambia al recrearlo o reiniciar).
+    # 127.0.0.1 no queda expuesto a internet ni pasa por el firewall.
+    ports:
+      - "127.0.0.1:5432:${POSTGRES_PORT}"
     volumes:
       - ./volumes/db/realtime.sql:/docker-entrypoint-initdb.d/migrations/99-realtime.sql:Z
       # Must be superuser to create event trigger
