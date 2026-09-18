@@ -187,9 +187,15 @@ services:
     command: [ "postgrest" ]
 
   realtime:
-    # This container name looks inconsistent but is correct because realtime constructs tenant id by parsing the subdomain
+    # El original usa container_name realtime-dev.supabase-realtime: Realtime saca el tenant
+    # del subdominio del Host y Kong le pega a ese nombre. EasyPanel no conserva container_name,
+    # asi que el nombre va como alias de red; sin el, Kong responde 503 "name resolution failed".
     image: supabase/realtime:v2.68.0
     restart: unless-stopped
+    networks:
+      default:
+        aliases:
+          - realtime-dev.supabase-realtime
     depends_on:
       db:
         # Disable this if you are using an external Postgres database
